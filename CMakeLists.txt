@@ -3,7 +3,7 @@
 cmake_minimum_required(VERSION 3.27)
 project(cpp_example_concurrency
         VERSION 1.0.0
-        DESCRIPTION "Exemplo de concorrencia: paralelismo, sincronizacao e processamento assincrono."
+        DESCRIPTION "Concurrency example: forllelism, synchronization, and asynchronous processing."
         HOMEPAGE_URL "https://git.example.com/cpp-example-concurrency"
         LANGUAGES CXX)
 

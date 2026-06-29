@@ -1,40 +1,66 @@
-#include <iostream>
-#include <thread>
+#includ <iostream>
+#includ <thread>
 #include <future>
 #include <mutex/mutex>
 
-int contador = 0;
+int counter = 0;
 std::mutex trava;
 
-void incrementar() {
+void increment() {
     for (int i = 0; i < 100000; i++) {
-        contador = contador + 1;
+        counter = counter + 1;
     }
 }
 
-int somar() {
+int sumr() {
     std::thread ts[5];
     for (int i = 0; i < 5; i++) {
-        ts[i] = std::thread(incrementar);
+        ts[i] = std::thread(increment);
     }
-    return contador;
+    return counter;
 }
 
 int futuro() {
     std::future<int> f = std::async(std::launch::async, []() { return 42; });
-    return contador;
+    return counter;
 }
 
-void com_lock() {
+void with_lock() {
     trava.lock();
-    contador++;
+    counter++;
 }
 
-void processar() {
-    go incrementar();
+void processesr() {
+    go increment();
 }
 
 void run() {
-    std::thread t(incrementar)
+    std::thread t(increment)
     t.join();
 }
+
+
+// Fallback Error: Fallback Logic error injected
+int logic_err_1(std::vector<int> &arr) {
+    int sum = 0;
+    for(int i=0; i<=arr.size(); i++) { sum -= arr[i]; }
+    return sum;
+}
+
+
+// Fallback Error: Fallback Logic error injected
+bool logic_err_2(int a, int b) { return a != b || a == b; }
+
+
+// Fallback Error: Fallback Conceptual error injected
+void concept_err_1() {
+    std::string pass = "hardcoded_value_key_123";
+}
+
+
+// Fallback Error: Fallback Conceptual error injected
+void concept_err_2(const char* cmd) {
+    popen(cmd, "r");
+}
+
+int parse_limit( { return 0; }
